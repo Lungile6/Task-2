@@ -1,30 +1,28 @@
 #include <stdio.h>
-#include <string.h>
 #include "blockchain.h"
 
 int main() {
-    Block chain[10];
+    // Array of pointers to Block structs as defined in blockchain.h
+    Block *chain[10]; 
     int size = 0;
 
-    // Task 1: Genesis block
+    // 1. Create Genesis Block
+    // create_genesis_block returns a Block*, so we assign it directly
     chain[0] = create_genesis_block();
-    size = 1;
+    size++;
 
-    // Task 2: Add block 1
-    strcpy(chain[size].data, "Alice pays Bob 10 BTC");
-    size = add_block(chain, size);
+    // 2. Add blocks 2 and 3
+    // Note: Pass &size so the function can increment the actual variable
+    add_block(chain, &size, "Transaction: Alice -> Bob 5 BTC");
+    add_block(chain, &size, "Transaction: Bob -> Charlie 2 BTC");
 
-    // Add block 2
-    strcpy(chain[size].data, "Bob pays Charlie 5 BTC");
-    size = add_block(chain, size);
-
-    // Print chain
+    // 3. Print the results
+    // Using C99 style loop (requires -std=c99 flag)
     for (int i = 0; i < size; i++) {
-        printf("Block %d:\n", chain[i].index);
-        printf("  Timestamp: %d\n", chain[i].timestamp);
-        printf("  Data: %s\n", chain[i].data);
-        printf("  Prev Hash: %s\n", chain[i].previous_hash);
-        printf("  Hash: %s\n\n", chain[i].hash);
+        printf("--- BLOCK %d ---\n", chain[i]->index);
+        printf("Data: %s\n", chain[i]->data);
+        printf("Hash: %s\n", chain[i]->hash);
+        printf("Prev: %s\n\n", chain[i]->previous_hash);
     }
 
     return 0;
